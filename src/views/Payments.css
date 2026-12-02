@@ -1,0 +1,41 @@
+.pay-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.pay-title { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.pay-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.pay-sub { font-size: 12px; color: var(--muted); }
+.pay-modal-grid { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 20px; align-items: start; }
+.pay-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.pay-chip { border: 1px solid var(--line-strong); background: var(--surface-2); border-radius: 999px; padding: 3px 10px; font-size: 12px; cursor: pointer; }
+.pay-chip:hover { border-color: var(--brand); background: var(--brand-soft); }
+.pay-patient-list { max-height: 150px; }
+.pay-plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.pay-items { list-style: none; margin: 0; padding: 0; }
+.pay-items li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px dashed var(--line); font-size: 13px; }
+.pay-items li:last-child { border-bottom: 0; }
+.pay-items .done { color: var(--muted); text-decoration: line-through; }
+.pay-doc { border: 1px solid var(--line-strong); border-radius: 8px; padding: 22px; background: #fff; font-size: 13px; }
+.pay-doc-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 2px solid var(--text); padding-bottom: 10px; margin-bottom: 12px; }
+.pay-doc h3 { font-size: 18px; }
+.pay-doc table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+.pay-doc th, .pay-doc td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+.pay-doc .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pay-doc .totals { margin-left: auto; width: min(300px, 100%); }
+.pay-doc .totals div { display: flex; justify-content: space-between; padding: 3px 0; }
+.pay-doc .totals .grand { font-weight: 700; border-top: 1px solid var(--text); margin-top: 4px; padding-top: 6px; }
+.pay-sign { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 44px; }
+.pay-sign div { border-top: 1px solid var(--text); padding-top: 4px; font-size: 12px; }
+.pay-note { font-size: 12px; color: var(--text-2); margin-top: 10px; }
+
+@media (max-width: 900px) {
+  .pay-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pay-modal-grid { grid-template-columns: 1fr; }
+  .pay-plans { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .pay-doc { padding: 14px; }
+  .pay-sign { gap: 16px; }
+}
+@media print {
+  body * { visibility: hidden; }
+  .pay-doc, .pay-doc * { visibility: visible; }
+  .pay-doc { position: absolute; left: 0; top: 0; width: 100%; border: 0; }
+}
